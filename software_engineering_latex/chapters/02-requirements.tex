@@ -13,6 +13,7 @@
 
 % Chapter-local float spacing; retain the shared report template.
 \begingroup
+\input{assets/prototypes/styles}
 \setlength{\intextsep}{8bp}
 \clubpenalty=10000\relax
 \widowpenalty=10000\relax
@@ -93,40 +94,36 @@
 \begin{figure}[H]
 \centering
 \resizebox{\linewidth}{!}{%
-\begin{tikzpicture}[
-    every node/.style={font=\small},
-    uc/.style={draw,ellipse,align=center,text width=2.7cm,minimum height=9mm,fill=black!3},
-    actor/.style={draw,rectangle,rounded corners=1pt,align=center,text width=1.8cm,minimum height=9mm},
-    rel/.style={densely dashed,-{Stealth[length=2.2mm]}}
-]
-    \draw[rounded corners=2pt] (0,0) rectangle (12.6,8.6);
-    \node[font=\bfseries\small] at (6.3,8.25) {核心社交系统};
-    \node[actor] (guest) at (-1.7,7.0) {访客};
-    \node[actor] (sender) at (-1.7,4.5) {已登录用户};
-    \node[actor] (receiver) at (14.4,2.4) {对方真人用户};
-    \node[actor] (model) at (14.4,6.2) {外部文本模型};
+\begin{tikzpicture}[every node/.style={req text},
+    rel/.style={req arrow,densely dashed}]
+    \draw[draw=ReqBorder,rounded corners=2mm,line width=.7pt] (0,.65) rectangle (12.6,8.6);
+    \node[req dark,font=\sffamily\small\bfseries,minimum width=5cm] at (6.3,8.05) {核心社交系统};
+    \node[req actor] (guest) at (-1.7,7.0) {访客};
+    \node[req actor] (sender) at (-1.7,4.5) {已登录用户};
+    \node[req actor] (receiver) at (14.4,2.4) {对方真人用户};
+    \node[req service] (model) at (14.4,6.2) {外部文本模型};
 
-    \node[uc] (account) at (3.0,7.0) {注册与登录};
-    \node[uc] (profile) at (3.0,5.65) {填写资料与交友期望};
-    \node[uc] (meet) at (3.0,4.3) {相遇推荐与收藏};
-    \node[uc] (note) at (3.0,2.95) {发送真人纸条};
-    \node[uc] (chat) at (3.0,1.55) {真人文字聊天};
-    \node[uc] (tags) at (9.2,5.65) {AI 标签提取};
-    \node[uc] (favor) at (9.2,4.3) {查看交流关系参考};
-    \node[uc] (respond) at (9.2,2.95) {接受或拒绝纸条};
-    \node[uc] (sendmsg) at (9.2,1.55) {参与真人聊天};
+    \node[req use case] (account) at (3.0,7.0) {注册与登录};
+    \node[req use case] (profile) at (3.0,5.65) {填写资料与交友期望};
+    \node[req use case] (meet) at (3.0,4.3) {相遇推荐与收藏};
+    \node[req use case] (note) at (3.0,2.95) {发送真人纸条};
+    \node[req use case] (chat) at (3.0,1.55) {真人文字聊天};
+    \node[req use case] (tags) at (9.2,5.65) {AI 标签提取};
+    \node[req use case] (favor) at (9.2,4.3) {查看交流关系参考};
+    \node[req use case] (respond) at (9.2,2.95) {接受或拒绝纸条};
+    \node[req use case] (sendmsg) at (9.2,1.55) {参与真人聊天};
 
-    \draw (guest.east) -- (account.west);
-    \draw (sender.east) -- (profile.west);
-    \draw (sender.east) -- (meet.west);
-    \draw (sender.east) -- (note.west);
-    \draw (sender.east) -- (chat.west);
-    \draw (receiver.west) -- (respond.east);
-    \draw (receiver.west) -- (sendmsg.east);
-    \draw (receiver.west) -- (favor.east);
-    \draw (model.west) -- (tags.east);
-    \draw (model.west) -- (favor.east);
-    \draw[rel] (profile.east) -- node[above,font=\scriptsize,fill=white] {\textless\textless include\textgreater\textgreater} (tags.west);
+    \draw[req link] (guest.east) -- (account.west);
+    \draw[req link] (sender.east) -- (profile.west);
+    \draw[req link] (sender.east) -- (meet.west);
+    \draw[req link] (sender.east) -- (note.west);
+    \draw[req link] (sender.east) -- (chat.west);
+    \draw[req link] (receiver.west) -- (respond.east);
+    \draw[req link] (receiver.west) -- (sendmsg.east);
+    \draw[req link] (receiver.west) -- (favor.east);
+    \draw[req link] (model.west) -- (tags.east);
+    \draw[req link] (model.west) -- (favor.east);
+    \draw[rel] (profile.east) -- node[above,font=\sffamily\scriptsize,text=ReqLine,fill=white] {\textless\textless include\textgreater\textgreater} (tags.west);
 \end{tikzpicture}}
 \caption{核心社交功能用例图}
 \label{fig:requirements-usecase}
@@ -141,62 +138,47 @@
 \begin{figure}[H]
 \centering
 \resizebox{\linewidth}{!}{%
-\begin{tikzpicture}[
-    every node/.style={font=\small},
-    uc/.style={
-        draw,ellipse,align=center,
-        text width=2.7cm,
-        minimum height=9mm,
-        fill=black!3
-    },
-    actor/.style={
-        draw,rectangle,rounded corners=1pt,
-        align=center,text width=1.8cm,
-        minimum height=9mm
-    }
-]
-    % 系统边界
-    \draw[rounded corners=2pt] (0,0) rectangle (12.6,8.0);
-    \node[font=\bfseries\small] at (6.3,7.65)
-        {AI 辅助及扩展体验};
+\begin{tikzpicture}[every node/.style={req text}]
+    \draw[draw=ReqBorder,rounded corners=2mm,line width=.7pt] (0,-.6) rectangle (12.6,8.1);
+    \node[req dark,font=\sffamily\small\bfseries,minimum width=5cm] at (6.3,7.55) {AI 辅助及扩展体验};
 
     % 参与者
-    \node[actor] (user) at (-1.7,4.8) {已登录用户};
-    \node[actor] (textai) at (14.4,5.65) {外部文本模型};
-    \node[actor] (imageai) at (14.4,2.75) {外部图像服务};
+    \node[req actor] (user) at (-1.7,4.8) {已登录用户};
+    \node[req service] (textai) at (14.4,5.65) {外部文本模型};
+    \node[req service] (imageai) at (14.4,2.75) {外部图像服务};
 
     % 左侧用例
-    \node[uc] (suggest) at (3.0,6.3) {拾言回复建议};
-    \node[uc] (emotion) at (3.0,4.85) {查看情绪参考};
-    \node[uc] (virtual) at (3.0,3.4) {虚拟人物互动};
-    \node[uc] (media) at (3.0,1.95) {管理个人形象};
+    \node[req use case] (suggest) at (3.0,6.3) {拾言回复建议};
+    \node[req use case] (emotion) at (3.0,4.85) {查看情绪参考};
+    \node[req use case] (virtual) at (3.0,3.4) {虚拟人物互动};
+    \node[req use case] (media) at (3.0,1.95) {管理个人形象};
 
     % 右侧用例
-    \node[uc] (relation) at (9.2,6.3) {查看关系参考分析};
-    \node[uc] (diary) at (9.2,4.85) {心笺与周期回望};
-    \node[uc] (virtualreply) at (9.2,3.4) {生成虚拟回复};
-    \node[uc] (portrait) at (9.2,1.95) {生成情绪立绘};
-    \node[uc] (pref) at (9.2,0.6) {管理个人偏好};
+    \node[req use case] (relation) at (9.2,6.3) {查看关系参考分析};
+    \node[req use case] (diary) at (9.2,4.85) {心笺与周期回望};
+    \node[req use case] (virtualreply) at (9.2,3.4) {生成虚拟回复};
+    \node[req use case] (portrait) at (9.2,1.95) {生成情绪立绘};
+    \node[req use case] (pref) at (9.2,0.6) {管理个人偏好};
 
     % 用户与用例的关联
-    \draw (user.east) -- (suggest.west);
-    \draw (user.east) -- (emotion.west);
-    \draw (user.east) -- (virtual.west);
-    \draw (user.east) -- (media.west);
+    \draw[req link] (user.east) -- (suggest.west);
+    \draw[req link] (user.east) -- (emotion.west);
+    \draw[req link] (user.east) -- (virtual.west);
+    \draw[req link] (user.east) -- (media.west);
 
     % 外部模型服务
-    \draw (textai.west) -- (relation.east);
-    \draw (textai.west) -- (virtualreply.east);
-    \draw (imageai.west) -- (portrait.east);
+    \draw[req link] (textai.west) -- (relation.east);
+    \draw[req link] (textai.west) -- (virtualreply.east);
+    \draw[req link] (imageai.west) -- (portrait.east);
 
     % 功能之间的关联
-    \draw (virtual.east) -- (virtualreply.west);
-    \draw (media.east) -- (portrait.west);
-    \draw (virtual.north east) -- (diary.west);
+    \draw[req link] (virtual.east) -- (virtualreply.west);
+    \draw[req link] (media.east) -- (portrait.west);
+    \draw[req link] (virtual.north east) -- (diary.west);
 
     % 个人偏好：沿底部连接，避开其他用例
-    \draw (user.south) -- (-0.7,0.08)
-          -- (9.2,0.08) -- (pref.south);
+    \draw[req link] (user.south) -- (-1.7,-.27)
+          -- (9.2,-.27) -- (pref.south);
 
 \end{tikzpicture}%
 }
@@ -213,33 +195,25 @@
 \begin{figure}[H]
 \centering
 \resizebox{0.83\linewidth}{!}{%
-\begin{tikzpicture}[
-    >=Stealth,
-    every node/.style={font=\small},
-    reqStep/.style={draw,rectangle,rounded corners=2pt,align=center,text width=4.0cm,minimum height=8mm},
-    reqChoice/.style={draw,diamond,aspect=2.2,align=center,text width=2.2cm,inner sep=1pt},
-    reqStart/.style={circle,fill=black,minimum size=4mm,inner sep=0pt},
-    reqFinish/.style={circle,draw,double,double distance=1.3pt,minimum size=5mm,inner sep=0pt}
-]
-    \node[reqStart] (begin) at (0,0) {};
-    \node[reqStep] (select) at (0,-1.0) {查看推荐对象并收藏};
-    \node[reqStep] (send) at (0,-2.2) {填写并发送真人纸条};
-    \node[reqStep] (wait) at (0,-3.4) {收件人查看待回应纸条};
-    \node[reqChoice] (decision) at (0,-5.1) {接受并回信？};
-    \node[reqStep] (reject) at (-4.1,-6.9) {拒绝或不予接受\\不建立真人会话};
-    \node[reqStep] (accept) at (4.1,-6.9) {保存纸条与回信\\建立真人会话};
-    \node[reqStep] (chat) at (4.1,-8.2) {双方聊天，可使用 AI 回复辅助};
-    \node[reqFinish] (endleft) at (-4.1,-8.2) {};
-    \node[reqFinish] (endright) at (4.1,-9.4) {};
-    \draw[->] (begin) -- (select);
-    \draw[->] (select) -- (send);
-    \draw[->] (send) -- (wait);
-    \draw[->] (wait) -- (decision);
-    \draw[->] (decision.west) -| node[pos=.25,above] {否} (reject.north);
-    \draw[->] (decision.east) -| node[pos=.25,above] {是} (accept.north);
-    \draw[->] (reject) -- (endleft);
-    \draw[->] (accept) -- (chat);
-    \draw[->] (chat) -- (endright);
+\begin{tikzpicture}[every node/.style={req text},
+    req action/.style={req card,minimum width=41mm,minimum height=9mm},
+    result/.style={req accent,minimum width=44mm,minimum height=12mm},
+    terminal/.style={circle,fill=ReqInk,inner sep=0pt,minimum size=3mm},
+    finish/.style={terminal,draw=ReqInk,double=white,double distance=1pt}]
+    \node[terminal] (begin) at (0,.85) {};
+    \node[req action,req dark] (select) at (0,0) {查看推荐对象并收藏};
+    \node[req action] (send) at (0,-1.35) {填写并发送真人纸条};
+    \node[req action] (wait) at (0,-2.7) {收件人查看待回应纸条};
+    \node[diamond,aspect=2.6,draw=ReqLine,fill=ReqCard,inner sep=1.5pt] (decision) at (0,-4.15) {接受并回信？};
+    \node[result] (reject) at (-3.65,-5.8) {\textbf{拒绝或不予接受}\\不建立真人会话};
+    \node[req action] (accept) at (3.65,-5.8) {保存纸条与回信\\建立真人会话};
+    \node[result] (chat) at (3.65,-7.6) {\textbf{双方聊天}\\可使用 AI 回复辅助};
+    \node[finish] (endleft) at (-3.65,-7.15) {};
+    \node[finish] (endright) at (3.65,-8.85) {};
+    \foreach \from/\to in {begin/select,select/send,send/wait,wait/decision,reject/endleft,accept/chat,chat/endright}
+      \draw[req arrow] (\from) -- (\to);
+    \draw[req arrow] (decision.west) -| node[pos=.25,above,text=ReqLine] {否} (reject.north);
+    \draw[req arrow] (decision.east) -| node[pos=.25,above,text=ReqLine] {是} (accept.north);
 \end{tikzpicture}}
 \caption{真人纸条联系与会话建立活动图}
 \label{fig:req-note-activity}

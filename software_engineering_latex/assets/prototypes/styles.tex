@@ -1,0 +1,27 @@
+% Shared visual vocabulary for the requirements diagrams, sampled from chapter 3.
+\definecolor{ReqInk}{HTML}{172638}
+\definecolor{ReqBody}{HTML}{4A5969}
+\definecolor{ReqLine}{HTML}{295787}
+\definecolor{ReqAccent}{HTML}{1F6361}
+\definecolor{ReqBorder}{HTML}{C9D4DE}
+\definecolor{ReqCard}{HTML}{F4F7FA}
+\tikzset{
+  req text/.style={font=\sffamily\small,text=ReqInk,align=center},
+  req card/.style={draw=ReqBorder,fill=ReqCard,line width=.75pt,rounded corners=2mm},
+  req dark/.style={draw=ReqInk,fill=ReqInk,text=white,line width=.75pt,rounded corners=2mm},
+  req accent/.style={draw=ReqAccent,fill=white,text=ReqAccent,line width=.75pt,rounded corners=2mm},
+  req link/.style={draw=ReqLine,line width=.7pt},
+  req arrow/.style={req link,-{Stealth[length=2mm]}},
+  req use case/.style={ellipse,draw=ReqBorder,fill=ReqCard,line width=.75pt,
+    minimum width=38mm,minimum height=9mm,inner xsep=2mm},
+  req actor/.style={req dark,minimum width=22mm,minimum height=9mm,font=\sffamily\small\bfseries},
+  req service/.style={req accent,minimum width=22mm,minimum height=9mm,font=\sffamily\small\bfseries},
+  req wireframe/.style={x=1mm,y=1mm,draw=ReqBorder,line width=.55pt,
+    font=\sffamily\fontsize{9}{11}\selectfont,
+    every node/.style={align=center,inner sep=.5mm,text=ReqInk},
+    labeltext/.style={font=\sffamily\fontsize{8}{10}\selectfont,text=ReqBody},
+    lefttext/.style={anchor=west,align=left},
+    button/.style={draw=ReqBorder,fill=ReqCard,rounded corners=1mm},
+    primary/.style={draw=ReqAccent,fill=ReqAccent,rounded corners=1mm},
+    screen title/.style={anchor=west,text=white,font=\sffamily\fontsize{10}{12}\selectfont\bfseries}}
+}
